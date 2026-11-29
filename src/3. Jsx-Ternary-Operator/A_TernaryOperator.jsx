@@ -11,9 +11,9 @@ export default function A_TernaryOperator(){
     return (
         <>
             <div className="mt-3">
-                <div className="title h4 text-center text-primary text-uppercase"> Switch Program </div>
+                <div className="title h4 text-center text-primary text-uppercase"> Bulp switch Application </div>
                 <div className="d-flex flex-column align-items-center mt-2">
-                    {bulpSwitch ? 
+                    { bulpSwitch ? 
                         (
                             <div>
                                 <img src={bulpON} alt="bulp-on" />

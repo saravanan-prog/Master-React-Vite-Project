@@ -8,14 +8,17 @@ import ProfileForm from "./components/ProfileForm"
 
 export default function A_ProfileInformation() {
 
-    const [formData, setFormData] = useState(
-        {
-            candidatename: "saravanan",
-            candidateAge: 27
-        }
-    )
-    const [edit, setEdit] = useState(false)
+    const [formData, setFormData] = useState({})
 
+    const [edit, setEdit] = useState(true)
+
+    const handleChange = (e) => {
+        e.preventDefault()
+        const fieldName = e.target.name
+        const fieldValue = e.target.value
+        setFormData( {...formData, [fieldName] :fieldValue})
+
+    }
     
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -25,8 +28,8 @@ export default function A_ProfileInformation() {
     return (
         <>
             <div className="conatainer">
-                <div className="h3 text-center text-primary"> Personal Information </div>
-                <div className="card">
+                <div className="h3 text-center text-primary">Personal Information </div>
+                <div>
 
                     {!edit ?
                         (
@@ -43,10 +46,9 @@ export default function A_ProfileInformation() {
                             <>
 
                                 <ProfileForm
-                                    formData={formData}
-                                    setFormData={setFormData}
+                                    formData = {formData}
+                                    handleChange = {handleChange}
                                     handleSubmit={handleSubmit}
-
                                 />
                             </>
                         )

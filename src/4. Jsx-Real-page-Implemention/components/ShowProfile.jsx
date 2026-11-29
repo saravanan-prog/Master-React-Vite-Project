@@ -7,7 +7,7 @@ export default function ShowProfile(
 ) {
   return (
     <>
-      <div className="container m-5">
+      <div className="container card m-5 p-4">
         <div>
           <span className="h5"> Candidate Name </span>
           <span> {candidatename} </span>
