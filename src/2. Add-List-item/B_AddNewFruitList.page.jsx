@@ -7,8 +7,6 @@ export default function B_AddNewFruitList(){
     const [newFruit,setNewFruit] = useState(null)
     const [fruitError,setFruitError] = useState(false)
 
-
-
     const handleChange = (e) => {
         const fruit = e.target.value
         setFruitError(false)
