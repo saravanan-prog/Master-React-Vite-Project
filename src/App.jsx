@@ -1,10 +1,10 @@
-import B_AddNewFruitList from "./2. Add-List-item/B_AddNewFruitList.page.jsx"
+import RemoveListPage from "./3. remove-List/Remove.list.page"
 
 export default function App(){
 
     return(
         <div>
-           <B_AddNewFruitList />
+           <RemoveListPage />
         </div>
     )
 }
