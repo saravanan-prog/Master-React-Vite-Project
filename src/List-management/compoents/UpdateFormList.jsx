@@ -2,7 +2,7 @@ import { useState } from "react"
 
 export default function UpdateFromList(
     {
-        error,
+       
         fruits,
         setFruits,
         setEdit

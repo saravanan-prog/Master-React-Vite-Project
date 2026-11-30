@@ -2,11 +2,11 @@ import { useState } from "react";
 
 export default function ListItem(
     {
-        error,
+       
         fruits,
         setEdit,
         setFruits,
-        setError
+
 
     }
 ) {
@@ -22,11 +22,15 @@ export default function ListItem(
     const handleSearch = (e) => {
         e.preventDefault()
         if(searchText == null){
-            setError("Your search Item empty")
+            //setError("Your search Item empty")
         }
         else{
-            setError(null)
-            const newFruiltList = fruits.filter((value, index) =>  value.toLowerCase().indexOf(searchText) != -1 )
+            
+            
+            const newFruiltList = fruits.filter((value, index) =>  (
+                value.trim().toLowerCase().indexOf(searchText) != -1 )
+            )
+            console.log("Seach is preocdsisng",newFruiltList)
             setFruits(newFruiltList)
         }
             
@@ -40,7 +44,7 @@ export default function ListItem(
         <>
             <div className="container mt-3">
                 <div className="h1 text-center text-danger"> Fruit List </div>
-                {error && <div className="alert alert-danger">{error}</div>}
+                
                 <div className="mt-5">
                     <form onSubmit = {handleSearch}>
                         <div className ="d-flex">
@@ -81,12 +85,12 @@ export default function ListItem(
                             })
                         ) : (
                             <tr>
-                                <td colspan={3}>No Fruits Found</td>
+                                <td colSpan={3} className="text-danger h6 text-center">No Fruits Found</td>
                             </tr>
                         )}
                     </tbody>
                 </table>
-            </div>
+            </div> 
         </>
     );
 }
