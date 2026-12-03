@@ -1,8 +1,8 @@
 import { Formik, Form, Field } from "formik"
-import BasicForm from "./BasicForm"
+import RegisterForm from "./Register.form"
 import { initialValue, handleSubmit } from "./form-action"
 
-export default function BasicFormPage() {
+export default function RegisterPage() {
 
 
     return (
@@ -15,7 +15,7 @@ export default function BasicFormPage() {
                         initialValues={initialValue}
                         onSubmit={handleSubmit}
                     >
-                        <BasicForm />
+                        <RegisterForm />
                     </Formik>
                 </div>
             </div>

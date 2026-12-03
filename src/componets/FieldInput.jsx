@@ -13,7 +13,8 @@ export default function FieldInput(
             fieldVisible,
             fieldname,
             fieldOption,
-            fildChildren
+            fildChildren,
+            
         }
     }
 ) {
@@ -51,6 +52,7 @@ export default function FieldInput(
                                     name={fieldname}
                                     className={fieldClassName}
                                     placeholder={fieldPlaceholder}
+                                    
                                 />
                             }
 

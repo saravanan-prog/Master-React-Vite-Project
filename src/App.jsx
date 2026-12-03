@@ -1,4 +1,4 @@
-import BasicFormPage from "./Formik-midLevel-undestand/BasicForm.page"
+import RegisterPage from "./Register-page/Register.page"
 
 export default function App(){
 
@@ -6,7 +6,7 @@ export default function App(){
         <div className="container">
             <div className="h3 text-center text-primary">Credo Systemz</div>
             <div className="mt-3">
-                <BasicFormPage />
+                <RegisterPage />
             </div>
         </div>
     )
