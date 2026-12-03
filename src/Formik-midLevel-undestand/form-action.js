@@ -8,6 +8,8 @@ export const initialValue = {
     gender:""
 }
 
-export const handleSubmit = (value) => {
+export const handleSubmit = async (value,{ resetForm }) => {
+    await Promise.resolve( setTimeout(()=> {},5000))
     console.log("Form Submitted====>",value)
+    resetForm()
 }

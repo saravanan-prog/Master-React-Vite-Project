@@ -1,12 +1,15 @@
 
+
+
+
 [
     {
         "fieldLabel":"Enter Candidate name",
         "fieldType" : "text",
+        "fieldID":"canidateName",
         "fieldname" : "canidateName",
         "fieldClassName":"form-control",
-        "fieldID":"canidateName",
-        "fieldPlaceholder":"",
+        "fieldPlaceholder":"Canidate name",
         "fieldVisible":true,
         "fieldValue":""
     },
