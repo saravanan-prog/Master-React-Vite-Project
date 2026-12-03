@@ -2,28 +2,38 @@ import { Formik } from "formik"
 import RegisterForm from "./RegisterForm"
 
 
-export default function RegistrationPage(){
+export default function RegistrationPage() {
 
-    return(
+    return (
         <>
             <div className="container">
                 <div className="text-center text-primary fs-3">Registration Form</div>
             </div>
             <div>
-                <Formik 
+                <Formik
                     initialValues={{
                         candidateName: "",
-                        candidateEmail : "",
-                        canidatePassword : "",
-                        customerAddress:"",
-                        customerCountry:""
+                        candidateEmail: "",
+                        canidatePassword: "",
+                        customerAddress: "",
+                        customerCountry: ""
                     }}
-                    onSubmit={(formValue,{resetForm})=>{
-                        console.log("form values====>",formValue)
-                        resetForm()
+                    onSubmit={async (formValue, { resetForm }) => {
+                        try {
+                            await new Promise((resolve) => setTimeout(resolve, 5000))
+                            console.log("form values====>", formValue)
+                            resetForm()
+                        }
+                        catch (error) {
+                            console.error(error)
+                        }
                     }}
                 >
-                    <RegisterForm />
+
+                    {({ isSubmitting }) => (
+                        <RegisterForm isSubmitting= {isSubmitting} />
+                    )}
+
                 </Formik>
             </div>
         </>

@@ -1,7 +1,7 @@
 import { Form,Field } from "formik"
 
-export default function RegisterForm(){
-
+export default function RegisterForm( {isSubmitting} ){
+    console.log("isSubmitting=======>",isSubmitting)
     return(
         <>
             <div className="container">
@@ -57,7 +57,13 @@ export default function RegisterForm(){
                         </Field>
                     </div>
                     <div className="mt-3">
-                        <button type="submit">Register</button>
+                        <button 
+                            type="submit"
+                            disabled={isSubmitting}
+                        >
+                          {isSubmitting ? "Submitting..." : "Register"}
+                          
+                        </button>
                     </div>
                 </Form>
             </div>
