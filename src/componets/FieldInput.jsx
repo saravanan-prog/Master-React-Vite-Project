@@ -45,11 +45,7 @@ export default function FieldInput(
                                 fieldClassname={fieldClassName}
                                 fieldOption={fieldOption}
                             />
-                            <ErrorMessage 
-                                name={fieldname} 
-                                component={"div"} 
-                                className="text-danger"
-                            />
+                            
                         </div>
 
                     )}

@@ -1,4 +1,4 @@
-import { Field } from "formik"
+import { Field,ErrorMessage } from "formik"
 
 export default function FieldSelectBox(
     {
@@ -8,29 +8,37 @@ export default function FieldSelectBox(
         fieldClassname,
         fieldOption
     }
-){
+) {
 
 
-    return(
+    return (
         <div>
-            <Field 
-                as = {fieldType} 
-                name= {fieldName} 
-                className = {fieldClassname} 
+            <Field
+                as={fieldType}
+                name={fieldName}
+                className={fieldClassname}
                 id={fieldId}
             >
                 {fieldOption && fieldOption.length != 0 ? (
                     fieldOption.map(
-                      (value,key)=> 
+                        (value, key) =>
                         (
-                            <option key ={key} value={value} >{value}</option>
-                         )
+                            <option key={key} value={value} >{value}</option>
+                        )
                     )
                 )
-                :
-                  <option> No Item Found </option>
+                    :
+                    <option> No Item Found </option>
                 }
             </Field>
+
+            <ErrorMessage
+                name={fieldName}
+                component={"div"}
+                className="text-danger"
+            />
+
+
         </div>
     )
 }
