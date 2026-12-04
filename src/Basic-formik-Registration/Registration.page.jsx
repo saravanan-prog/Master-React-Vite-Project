@@ -1,6 +1,6 @@
 import { Formik } from "formik"
 import RegisterForm from "./RegisterForm"
-
+import { formInitalvalues,validationSchema,handleSubmit } from "./Register.page.action"
 
 export default function RegistrationPage() {
 
@@ -11,27 +11,13 @@ export default function RegistrationPage() {
             </div>
             <div>
                 <Formik
-                    initialValues={{
-                        candidateName: "",
-                        candidateEmail: "",
-                        canidatePassword: "",
-                        customerAddress: "",
-                        customerCountry: ""
-                    }}
-                    onSubmit={async (formValue, { resetForm }) => {
-                        try {
-                            await new Promise((resolve) => setTimeout(resolve, 5000))
-                            console.log("form values====>", formValue)
-                            resetForm()
-                        }
-                        catch (error) {
-                            console.error(error)
-                        }
-                    }}
+                    initialValues={formInitalvalues}
+                    validationSchema={validationSchema}
+                    onSubmit={handleSubmit}
                 >
 
                     {({ isSubmitting }) => (
-                        <RegisterForm isSubmitting= {isSubmitting} />
+                        <RegisterForm isSubmitting={isSubmitting} />
                     )}
 
                 </Formik>

@@ -1,7 +1,7 @@
-import { Form,Field } from "formik"
+import { Form,Field,ErrorMessage } from "formik"
 
 export default function RegisterForm( {isSubmitting} ){
-    console.log("isSubmitting=======>",isSubmitting)
+    
     return(
         <>
             <div className="container">
@@ -14,6 +14,12 @@ export default function RegisterForm( {isSubmitting} ){
                             className = "form-control"
                             name = "candidateName"
                         />
+                        <ErrorMessage 
+                            name = "candidateName"
+                            className= "text-danger h6"
+                            component= "div"
+                        />
+
                     </div>
                      <div>
                         <label htmlFor="candidateEmail" className="form-label">Candidate Email</label>
@@ -22,6 +28,11 @@ export default function RegisterForm( {isSubmitting} ){
                             id   = "candidateEmail"
                             className = "form-control"
                             name = "candidateEmail"
+                        />
+                        <ErrorMessage 
+                            name = "candidateEmail"
+                            className= "text-danger h6"
+                            component= "div"
                         />
                     </div>
                     <div>
@@ -32,6 +43,11 @@ export default function RegisterForm( {isSubmitting} ){
                             className = "form-control"
                             name = "canidatePassword"
                         />
+                        <ErrorMessage 
+                            name = "canidatePassword"
+                            className= "text-danger h6"
+                            component= "div"
+                        />
                     </div>
                     <div>
                         <label htmlFor="customerAddress" className="form-label">Candidate Address</label>
@@ -40,6 +56,11 @@ export default function RegisterForm( {isSubmitting} ){
                             id   = "customerAddress"
                             className = "form-control"
                             name = "customerAddress"
+                        />
+                        <ErrorMessage 
+                            name = "customerAddress"
+                            className= "text-danger h6"
+                            component= "div"
                         />
                     </div>
                     <div>
@@ -55,6 +76,11 @@ export default function RegisterForm( {isSubmitting} ){
                             <option value="china">China</option>
                             <option value="saudi">Saudi</option>
                         </Field>
+                        <ErrorMessage 
+                            name = "customerCountry"
+                            className= "text-danger h6"
+                            component= "div"
+                        />
                     </div>
                     <div className="mt-3">
                         <button 
