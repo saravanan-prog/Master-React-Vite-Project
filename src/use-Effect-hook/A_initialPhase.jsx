@@ -1,21 +1,22 @@
-import { useState,useEffect,useLayoutEffect } from "react"
+import { useState, useEffect } from "react"
 
 export default function A_initialPhase(){
 
-
     const [count,setCount] = useState(0)
 
+    useEffect(()=> {
+        setTimeout(()=> setCount( count + 5 ),3000)
+    },[])
 
-
-
+  
     return(
         <>
             <div className = "container">
                <div>
-                    <span className = "h5 text-primary text-uppercase">Count: </span>
+                    <span className = "h6 text-primary text-uppercase">Count: </span>
                     <span> {count} </span>
                </div>
-               <div>
+               <div className="mt-3">
                     <button> Addition </button>
                     <button> Subraction </button>
                </div>
