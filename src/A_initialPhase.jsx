@@ -4,12 +4,7 @@ export default function A_initialPhase(){
 
 
     const [count,setCount] = useState(0)
-    
-    useEffect(()=>{
-        
-        setTimeout(()=>setCount(count + 10) , 1000 )
 
-    },[])  /* INTIAL PHASE  */
 
 
 
