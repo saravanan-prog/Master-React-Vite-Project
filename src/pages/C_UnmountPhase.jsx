@@ -4,22 +4,14 @@ import {fetchApiCall} from '../services/fetch.api.service'
 export default function C_UnmountPhase(){
 
     const [currentProductId,setCurrentProductId] = useState(1)
-    const [products,setProducts] = useState([])
+    const [products,setProducts] = useState([{}])
 
     useEffect(()=>{
 
-        const controller =  new AbortController()
-
-        fetchApiCall(`products/${currentProductId}`,"get",{},controller)
-        .then((data) => setProducts(data))
-        .catch((error)=>console.error(error))
-
-        return(()=>{
-            controller.abort()
-        })
+        
 
 
-    },[currentProductId])
+    },[])
 
     return (
         <>
