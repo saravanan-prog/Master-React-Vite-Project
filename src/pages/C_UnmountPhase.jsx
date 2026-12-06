@@ -1,29 +1,42 @@
 import { useState,useEffect } from "react"
-import {fetchApiCall} from '../services/fetch.api.service'
+import {fetchApiService} from '../services/fetch.api.service'
 
 export default function C_UnmountPhase(){
 
-    const [currentProductId,setCurrentProductId] = useState(1)
-    const [products,setProducts] = useState([{}])
+    const [products,setProducts] = useState([])
 
     useEffect(()=>{
 
-        
+        const controller = new AbortController()
 
+        fetchApiService('products',"get",undefined,controller.signal)
+        .then((data) => setProducts(data))
+
+
+        return(
+            ()=>{
+                controller.abort()
+            }
+        )
 
     },[])
 
     return (
         <>
+          
             <div className="container">
-                <div className="h4 text-primary text-center"> Unmount Phase - Products </div>
-                <div className="products">
-                    {JSON.stringify(products)}
-                </div>
-                <div>
-                    <button onClick ={ ()=> setCurrentProductId( currentProductId + 1) }> Next Product </button>
+                <div className="h6 text-secondary text-center"> Product List </div>
+                <div className="products d-flex flex-wrap gap-2">
+                    {products.map((product,key)=>(
+                        <div key={key} className="card" style={{width:"200px"}}>
+                            <img src={product.image} alt="product" className="card-img-top object-fit-contain" height={150} />
+                            <div className="card-title"> {product.title} </div>
+                            <div className="card-body">{product.price}</div>
+                        </div>
+                    ))}
                 </div>
             </div>
+        
         </>
     )
 }

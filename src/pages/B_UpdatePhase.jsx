@@ -1,31 +1,43 @@
-import { useState,useEffect } from "react"
-import {fetchApiCall} from '../services/fetch.api.service'
+import { useState, useEffect } from "react"
+import { fetchApiService } from '../services/fetch.api.service'
 
-export default function B_UpdatePhase(){
+export default function B_UpdatePhase() {
 
-    const [currentProductId,setCurrentProductId] = useState(1)
-    const [products,setProducts] = useState([])
+    const [productID, setProductID] = useState(1)
+    const [product, setProduct] = useState(null)
 
-    useEffect(()=>{
+    useEffect(() => {
+        fetchApiService(`products/${productID}`, "get")
+            .then((data) => setProduct(data))
+    }, [productID])
 
-        fetchApiCall(`products/${currentProductId}`,"get")
-        .then((data) => setProducts(data))
-        .catch((error)=>console.error(error))
 
-
-    },[currentProductId])
 
     return (
         <>
             <div className="container">
-                <div className="h4 text-primary text-center"> UPDATE PHSE - Products </div>
-                <div className="products">
-                    {JSON.stringify(products)}
-                </div>
-                <div>
-                    <button onClick ={ ()=> setCurrentProductId( currentProductId + 1) }> Next Product </button>
-                </div>
+            <div className="card">
+                
+                    <img src={product?.image} alt="product" className=" object-fit-contain" style={{height:"300px"}} />
+                    <div className="h5"> {product?.title} </div>
+                    <div className="card-body"> Price {product?.price}</div>
+                    <div className="card-body"> Description {product?.description}</div>
+                    <div className="card-body"> Ratings {product?.rating?.rate + '/ 5' }</div>
+                
+                
             </div>
+            <div className="mt-3">
+                <button 
+                    onClick = {()=>setProductID(productID - 1)}
+                    disabled = {productID === 1}
+                > Prev Product </button>
+                <button 
+                    onClick = {()=>setProductID(productID + 1)}
+                > Next Product </button>
+            </div> 
+            </div>
+            
+
         </>
     )
 }
