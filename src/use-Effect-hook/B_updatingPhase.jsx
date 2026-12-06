@@ -4,24 +4,9 @@ export default function B_updatingPhase(){
 
 
     const [price,setPrice] = useState(100)
-
     const [tax,setTax] = useState(3)
      
-    useEffect(()=>{
-
-        switch(price){
-            case 200:
-                setTax(4)
-                break;
-            case 400:
-                setTax(8)
-                break;
-            case 800:
-                setTax(10)
-                break;   
-        }
-
-    },[price])
+    
 
     
     return(

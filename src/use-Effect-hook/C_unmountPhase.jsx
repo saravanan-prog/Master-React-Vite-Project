@@ -4,11 +4,7 @@ export default function C_unmountPhase(){
 
     useEffect(()=>{
 
-        return(
-            ()=> {
-                console.log("Un mount phase is calling....")
-            }
-        )
+        
 
     },[])
     
