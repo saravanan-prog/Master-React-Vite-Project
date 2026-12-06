@@ -5,6 +5,7 @@
 [
     {
         "fieldLabel":"Enter Candidate name",
+        "fieldManditory" : false,
         "fieldType" : "text",
         "fieldID":"canidateName",
         "fieldname" : "canidateName",
@@ -15,6 +16,7 @@
     },
     {
         "fieldLabel":" Candidate Age",
+        "fieldManditory" : false,
         "fieldType" : "text",
         "fieldname" : "candidateAge",
         "fieldClassName":"form-control",
@@ -25,6 +27,7 @@
     },
     {
         "fieldLabel":"Gender",
+        "fieldManditory" : false,
         "fieldType" : "radio",
         "fieldname" : "gender",
         "fieldClassName":"form-label ms-3",
@@ -40,6 +43,7 @@
     
     {
         "fieldLabel":" Password",
+        "fieldManditory" : false,
         "fieldType" : "password",
         "fieldname" : "canididatePassword",
         "fieldClassName":"form-control",
@@ -50,6 +54,7 @@
     },
     {
         "fieldLabel":"Address",
+        "fieldManditory" : false,
         "fieldType" : "textarea",
         "fieldname" : "address",
         "fieldClassName":"form-control",
@@ -60,6 +65,7 @@
     },
     {
         "fieldLabel":"Country",
+        "fieldManditory" : false,
         "fieldType" : "select",
         "fieldname" : "country",
         "fieldClassName":"form-control",
@@ -82,6 +88,6 @@
         "fieldID":"",
         "fieldPlaceholder":"",
         "fieldVisible":true,
-         "fieldValue":""
+         "fieldValue":"Register"
     }
 ]

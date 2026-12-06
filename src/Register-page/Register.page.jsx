@@ -15,7 +15,9 @@ export default function RegisterPage() {
                         initialValues={initialValue}
                         onSubmit={handleSubmit}
                     >
-                        <RegisterForm />
+                       {({isSubmitting})=>(
+                            <RegisterForm isSubmitting = {isSubmitting} />
+                        )}
                     </Formik>
                 </div>
             </div>

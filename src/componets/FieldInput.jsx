@@ -14,8 +14,11 @@ export default function FieldInput(
             fieldname,
             fieldOption,
             fildChildren,
+            fieldManditory,
+            fieldValue
             
-        }
+        },
+        isSubmitting
     }
 ) {
     return (
@@ -26,7 +29,8 @@ export default function FieldInput(
                         className="form-label"
                         htmlFor={fieldID}
                     >
-                        {fieldLabel}
+                       <span> {fieldLabel} </span>
+                       <span className="ms-1 text-danger"> {fieldManditory && ("*")} </span>
                     </label>
 
                     {fieldType != "select" ? (
@@ -43,7 +47,7 @@ export default function FieldInput(
                                    />
 
                                 )
-
+                                
                                 :
                                 <Field
                                     id={fieldID}
