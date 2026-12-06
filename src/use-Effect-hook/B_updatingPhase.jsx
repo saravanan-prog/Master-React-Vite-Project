@@ -5,7 +5,24 @@ export default function B_updatingPhase(){
 
     const [price,setPrice] = useState(100)
     const [tax,setTax] = useState(3)
-     
+    
+    useEffect(()=>{
+        switch(price){
+            case 100:
+                setTax(3)
+                break
+            case 200:
+                setTax(4)
+                break
+            case 300:
+                setTax(5)
+                break
+            case 400:
+                setTax(6)
+                break
+                
+        }
+    },[price])
     
 
     
@@ -25,6 +42,7 @@ export default function B_updatingPhase(){
                 </div>
                 <div className="mt-3">
                     <button onClick = {()=>setPrice( price + 10 )}> Increase Price </button>
+                    <button onClick = {()=>setPrice( price - 10 )} className="ms-2"> Decrease Price </button>
                 </div>
             </div>
     

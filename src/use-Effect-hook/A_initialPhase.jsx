@@ -4,6 +4,11 @@ export default function A_initialPhase(){
 
     const [count,setCount] = useState(0)
 
+    useEffect(()=> {
+        setTimeout(()=>{
+            setCount(count+25)
+        },2000)
+    },[])
  
 
   

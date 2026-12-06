@@ -1,10 +1,10 @@
 
+import { useState } from "react"
 import C_unmountPhase from "./use-Effect-hook/C_unmountPhase"
-
 
 export default function App(){
 
-
+    const [show,setShow] = useState(true)
     
     return(
         <>
@@ -12,7 +12,10 @@ export default function App(){
                 <div className="text-center text-primary h5">Credo SytemZ</div>
             </div>
             <div className="mt-4">
-                <C_unmountPhase />
+                {show && (
+                    <C_unmountPhase />
+                )}
+                <button onClick ={()=>setShow(!show)}> show / hide </button>
             </div>
             
         </>

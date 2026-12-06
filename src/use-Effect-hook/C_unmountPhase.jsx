@@ -3,8 +3,14 @@ import { useState,useEffect } from "react"
 export default function C_unmountPhase(){
 
     useEffect(()=>{
+        console.log("Initial phase is calling...")
+        return(
+            () => {
+                console.log("un mount phase is calling")
 
-        
+                //cleaning opeartion
+            }
+        )
 
     },[])
     
