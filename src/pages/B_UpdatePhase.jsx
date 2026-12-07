@@ -7,8 +7,10 @@ export default function B_UpdatePhase() {
     const [product, setProduct] = useState(null)
 
     useEffect(() => {
+
         fetchApiService(`products/${productID}`, "get")
             .then((data) => setProduct(data))
+
     }, [productID])
 
 

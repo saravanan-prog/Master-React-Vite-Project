@@ -1,4 +1,4 @@
-import B_UpdatePhase from "./pages/B_UpdatePhase"
+import C_UnmountPhase from "./pages/C_UnmountPhase"
 
 export default function App(){
 
@@ -8,7 +8,7 @@ export default function App(){
                 <div className="h4 text-center text-primary">Credo SystemZ</div>
 
                 <div className="mt-3">
-                    <B_UpdatePhase />
+                    <C_UnmountPhase />
                 </div>
             </div>
         
