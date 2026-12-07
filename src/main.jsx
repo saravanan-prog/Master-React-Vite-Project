@@ -1,11 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import HomePage from './pages/home/Home.page'
-import AboutPage from './pages/about/About.page'
+
+import App from './App'
 
 
 createRoot(document.getElementById('root')).render(
   <div>
-     <AboutPage />
+     <App />
   </div>
 )
