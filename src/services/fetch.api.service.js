@@ -1,8 +1,8 @@
-import { getEndpointUrl } from "./url.service"
+const baseURL = `https://fakestoreapi.com/`
 
 export const fetchApiService = async (pathname,method,payload,signal) => {
 
-    const endPointUrl = getEndpointUrl(pathname)
+    const endPointUrl = baseURL + pathname
 
     if(method.toLowerCase() !=="post" && method.toLowerCase() !=="put" )
         var response = await fetch(endPointUrl,getOption(method,undefined,signal))
