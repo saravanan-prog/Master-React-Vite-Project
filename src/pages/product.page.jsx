@@ -7,11 +7,11 @@ import { Card,Button } from "react-bootstrap"
 export default function Product() {
 
     const [productList, setProductList] = useState([])
-    const params = useParams()
+    
 
     useEffect(() => {
 
-        const endPointPathname = params['product-id'] ? `products/${params['product-id']}` : "products"
+        const endPointPathname =  "products"
 
         fetchApiCall(endPointPathname)
             .then((response) =>  setProductList(Array.isArray(response) ? response : [response]))

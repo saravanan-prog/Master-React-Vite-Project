@@ -12,8 +12,6 @@ export default function Router(){
                     <Route index element = {<Product />} />
                     <Route path="products" element = {<Product />} />
                     <Route path="customers" element = {<Customer />} />
-
-                    <Route path="products/:product-id" element = {<Product />} />
                     <Route path="*" element = {<h1>404 Page Not Found</h1>} />
 
                 </Routes>
