@@ -8,6 +8,7 @@ export default function AboutPage(){
         <>
             <div>
                 <h1 className = {styles.title}> About </h1>
+                 <span> About component </span>
             </div>
         
         </>
