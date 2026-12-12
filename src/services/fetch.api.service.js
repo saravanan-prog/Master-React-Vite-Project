@@ -1,36 +1,26 @@
-const baseURL = `https://fakestoreapi.com/`
 
-export const fetchApiService = async (pathname,method,payload,signal) => {
+const BaseUrl = `https://fakestoreapi.com/`
 
-    const endPointUrl = baseURL + pathname
+export const fetchApiService = async (pathUrl,method,payload,signal) => {
 
-    var response = await fetch(
-        endPointUrl,
-        getOption( 
-            method, 
-            payload ?? {},
-            signal
+    const endPointUrl = BaseUrl + pathUrl
 
-        )
-    )
+    var response = await fetch(endPointUrl,getOption(method,payload,signal))
 
-    return await response.json()
+    const responseData = await response.json()
+    return responseData
 }
 
-const getOption = (method,payload,signal) => {
-    
-    
-    const headers = {
-        "method" : method,
-        "headers" : {
-            "Content-Type" :"application/json"
-        }
+const getOption = (method,payload,signal) =>{
+
+    const option = {
+        "method":method,
+        "headers":{"Content-Type" : "application/json"}
     }
+    if(method != "delete" && method != "get")
+        option.body = JSON.stringify(payload)
 
-    if(payload != {} && (method=="post" || method=="put" ))
-        headers.body = JSON.stringify(payload)
-
-    headers.signal = signal
-    return headers
-
+    option.signal = signal
+    
+    return option
 }
