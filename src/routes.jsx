@@ -11,12 +11,7 @@ export default function Router(){
                 <Routes>
                     <Route index element = {<Login />} />
                     <Route path="login" element = {<Login />} />
-                    <Route path="dashboard" element={
-                        <ProtectionRoute>
-                            <Dashboard />
-                        </ProtectionRoute>
-                
-                    } />
+                    <Route path="dashboard" element={ <Dashboard />} />
                    
 
                 </Routes>
@@ -27,11 +22,3 @@ export default function Router(){
 
 
 
-function ProtectionRoute({children}){
-
-    if(!loginStatus())
-        return <Navigate to={"/login"} replace/>
-
-    return children
-
-}   
