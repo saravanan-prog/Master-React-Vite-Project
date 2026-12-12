@@ -1,12 +1,11 @@
 import { Container } from "react-bootstrap"
-import Router from "./routes"
 
 export default function App(){
 
 
     return (
-        <Container>
-          
-        </Container>
+        <div className="mt-3">
+          <h1> Hi React JS world</h1>
+        </div>
     )
 }
