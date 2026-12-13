@@ -1,20 +1,20 @@
-import { use, useState, useEffect } from "react"
-import { fetchApiCall } from "../services/fetch.api.service"
-import { Link, useParams } from "react-router-dom"
-import { Card,Button } from "react-bootstrap"
+import { useState, useEffect } from "react"
+import { fetchApiCall } from "../../services/fetch.api.service"
+import { Card, Button } from "react-bootstrap"
+import { useNavigate } from "react-router-dom"
 
 
 export default function Product() {
 
     const [productList, setProductList] = useState([])
-    
+    const navigate = useNavigate()
 
     useEffect(() => {
 
-        const endPointPathname =  "products"
+        const endpointUrl = "products"
 
-        fetchApiCall(endPointPathname)
-            .then((response) =>  setProductList(Array.isArray(response) ? response : [response]))
+        fetchApiCall(endpointUrl, "GET")
+            .then((response) => setProductList(response))
             .catch((error) => console.error(error))
     }, [])
 
@@ -35,7 +35,7 @@ export default function Product() {
                                         <Card.Img
                                             variant="top"
                                             src={product?.image}
-                                            style ={{ objectFit:"contain",height:"300px"}}
+                                            style={{ objectFit: "contain", height: "300px" }}
                                         />
 
                                         <Card.Body>
@@ -43,14 +43,19 @@ export default function Product() {
                                             <Card.Title>{product?.title}</Card.Title>
 
                                             <Card.Text>
-                                               {product?.price}
+                                                {product?.price}
                                             </Card.Text>
 
                                             <Button variant="primary">
                                                 Buy Now
                                             </Button>
+                                            <Button 
+                                                variant="link" 
+                                                onClick={() => navigate(`/viewFullProduct/${product?.id}`)}
+                                            >
+                                               View
+                                            </Button>
 
-                                            
 
                                         </Card.Body>
 
@@ -64,7 +69,7 @@ export default function Product() {
                         )}
                 </div>
 
-               
+
             </div>
 
         </>

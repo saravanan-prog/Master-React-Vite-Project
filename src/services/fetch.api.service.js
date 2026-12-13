@@ -1,15 +1,36 @@
-import { getEndpoint, getOption } from "./url.service"
 
-export const fetchApiCall = async (path,method,body={},controller) => {
+const baseUrl = "https://fakestoreapi.com/"
 
-    try{
-        const url     =  getEndpoint(path)
-        const option  =  getOption(method,controller)
-        const response = await fetch(url,option,body)
-        return await response.json()
-    }
-    catch(error){
-        console.error("error::::",error)
-    }  
+export const fetchApiCall = async (pathname,method,payload,signal) => {
+
+   const response = await fetch(
+            baseUrl + pathname,
+            getOption(
+                method.toLowerCase(),
+                payload,
+                signal
+            )
+    )
+
+   return  await response.json()
+   
 }
 
+
+const getOption = (method,payload,signal) => {
+
+    const option  = {
+        "method": method,
+        "headers":{
+            "Content-Type" : "application/json"
+        }
+    }
+
+    if(payload !=undefined && (method =="post" || method =="put" ))
+        option.body = JSON.stringify(payload)
+
+
+    option.signal = signal
+
+    return option
+}
