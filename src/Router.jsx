@@ -6,13 +6,13 @@ import Contactpage from './pages/contact/Contact.page'
 import Pagenotfound from './pages/pageNotFound/page.notfound'
 
 import HeaderLayout from "./layout/HeaderLayout"
-import ButtonLayout from "./layout/ButtonLayout"
+
 
 export default function Router(){
     return(
         <>
             <BrowserRouter>
-               <ButtonLayout />
+               <HeaderLayout />
                 <Routes>
                     <Route 
                         index 
@@ -35,7 +35,7 @@ export default function Router(){
                     />
 
                     <Route 
-                        path = {"*"}
+                        path = "*"
                         element = {<Pagenotfound />} 
                     />
 
