@@ -22,13 +22,10 @@ export default function Router(){
                         element = {<Product />} 
                     />
                     <Route 
-                        path = "viewFullProduct/:product-id"
+                        path = "viewFullProduct/:productID"
                         element = {<ViewProductpage/>}
                     />
-                    <Route 
-                        path = "viewFullProduct/:product-id/:product-name"
-                        element = {<ViewProductpage/>}
-                    />
+                   
 
                     <Route 
                         path="customers" 

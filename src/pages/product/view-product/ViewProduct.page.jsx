@@ -1,16 +1,18 @@
 import { useState, useEffect } from "react"
+import { Button } from "react-bootstrap"
 import { fetchApiCall } from "../../../services/fetch.api.service"
+
 import { useParams, useNavigate } from "react-router-dom"
 
 
 
 export default function ViewProductpage() {
     const [product, setProduct] = useState(null)
-   
-
+    const params  = useParams()
+    const navigate = useNavigate()
 
     useEffect(() => {
-        const endpointName = `products/2`
+        const endpointName = `products/${params?.productID}`
         fetchApiCall(endpointName, "get")
             .then(response => setProduct(response))
             .catch(error => console.error(error.message))
@@ -23,9 +25,15 @@ export default function ViewProductpage() {
         <>
             
             <div className="container">
-                <div className="h3 text-secondary">{product?.title}</div>
+                <div className="h3 text-secondary">
+                    <Button variant="link" onClick={() => navigate('/products')}>
+                            Back
+                     </Button>
+                    {product?.title}
+                </div>
                 <div className="mt-5 d-flex gap-5">
                     <div>
+                        
                         <img 
                             src={product?.image} 
                             height={100}
