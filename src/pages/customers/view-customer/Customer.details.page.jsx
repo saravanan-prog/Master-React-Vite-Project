@@ -7,17 +7,8 @@ import {  useNavigate,useLocation } from "react-router-dom"
 export default function CustomerDetailsPage() {
     const [customer, setCustomer] = useState(null)
    
-
-    const location = useLocation()
-    const searchParam = new URLSearchParams(location.search)
-    const cust_id = searchParam.get('customerId')
-
-
-   
-
-
     useEffect(() => {
-        const endpointName = `users/${cust_id}`
+        const endpointName = `users/1`
         fetchApiCall(endpointName, "get")
             .then(response => setCustomer(response))
             .catch(error => console.error(error.message))
@@ -25,31 +16,12 @@ export default function CustomerDetailsPage() {
 
 
 
-//   {
-//     "address": {
-//       "geolocation": {
-//         "lat": "-37.3159",
-//         "long": "81.1496"
-//       },
-//       "city": "kilcoole",
-//       "street": "new road",
-//       "number": 7682,
-//       "zipcode": "12926-3874"
-//     },
-//     "id": 1,
-//     "email": "john@gmail.com",
-//     "username": "johnd",
-//     "password": "m38rmF$",
-//     "name": {
-//       "firstname": "john",
-//       "lastname": "doe"
-//     },
-//     "phone": "1-570-236-7033",
-//     "__v": 0
-//   },
+
 
     return (
         <>
+            <h1>Customer Details</h1>
+
             <div className="container">
                 <div className="h3 text-secondary">{customer?.name.firstname +" "+ customer?.name.lastname}</div>
                 <div className="mt-5">

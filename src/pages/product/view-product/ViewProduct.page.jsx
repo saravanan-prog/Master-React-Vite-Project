@@ -6,33 +6,22 @@ import { useParams, useNavigate } from "react-router-dom"
 
 export default function ViewProductpage() {
     const [product, setProduct] = useState(null)
-    const params = useParams()
-    const navigate = useNavigate()
+   
 
 
     useEffect(() => {
-        const endpointName = `products/${params['product-id']}`
+        const endpointName = `products/2`
         fetchApiCall(endpointName, "get")
             .then(response => setProduct(response))
             .catch(error => console.error(error.message))
     }, [])
 
 
-//     {
-//     "id": 1,
-//     "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
-//     "price": 109.95,
-//     "description": "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
-//     "category": "men's clothing",
-//     "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
-//     "rating": {
-//         "rate": 3.9,
-//         "count": 120
-//     }
-// }
+
 
     return (
         <>
+            
             <div className="container">
                 <div className="h3 text-secondary">{product?.title}</div>
                 <div className="mt-5 d-flex gap-5">
