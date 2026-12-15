@@ -1,7 +1,6 @@
 import { BrowserRouter,Routes, Route,Navigate } from "react-router-dom"
 import Login from "./features/auth/Login.page"
 import Dashboard from "./features/Dashboard.page"
-import { loginStatus } from "./utils/helperFunctions"
 
 export default function Router(){
 
