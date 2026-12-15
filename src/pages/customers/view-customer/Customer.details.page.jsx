@@ -1,14 +1,22 @@
 import { useState, useEffect } from "react"
 import { fetchApiCall } from "../../../services/fetch.api.service"
 import {  useNavigate,useLocation } from "react-router-dom"
+import { Button } from "react-bootstrap"
 
 
 
 export default function CustomerDetailsPage() {
     const [customer, setCustomer] = useState(null)
-   
+    const location = useLocation()
+    const navigate = useNavigate()
+
+    const searchPrams = new URLSearchParams(location.search)
+    const customerID =  searchPrams.get('customerId')
+
+    console.log("Customer ID====>",customerID)
+
     useEffect(() => {
-        const endpointName = `users/1`
+        const endpointName = `users/${customerID}`
         fetchApiCall(endpointName, "get")
             .then(response => setCustomer(response))
             .catch(error => console.error(error.message))
@@ -20,10 +28,22 @@ export default function CustomerDetailsPage() {
 
     return (
         <>
-            <h1>Customer Details</h1>
+           
 
             <div className="container">
-                <div className="h3 text-secondary">{customer?.name.firstname +" "+ customer?.name.lastname}</div>
+
+                <div className="h4 text-primary">
+                    <span>
+                         <Button variant="link" onClick={()=>navigate('/customers')}> back </Button>
+                    </span>
+                    
+                    <span className="ms-3"> Customer Details </span>
+
+                </div>
+
+                <div className="h3 text-secondary">
+                    {customer?.name.firstname +" "+ customer?.name.lastname}
+                </div>
                 <div className="mt-5">
                    
                     <div className="d-flex flex-column gap-4">

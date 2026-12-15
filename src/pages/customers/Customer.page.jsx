@@ -25,8 +25,8 @@ export default function CustomersPage() {
     return (
         <>
             <div className="container">
-                <h1>Product Page</h1>
-                <div className="d-flex gap-2 flex-wrap">
+                <h1>Customers </h1>
+                <div className="d-flex gap-2 flex-wrap mt-4">
                     {(customerList && customerList.length > 0) ?
                         (
                             customerList.map((customer, key) => {
