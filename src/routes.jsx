@@ -1,6 +1,7 @@
 import { BrowserRouter,Routes, Route,Navigate } from "react-router-dom"
 import Login from "./features/auth/Login.page"
 import Dashboard from "./features/Dashboard.page"
+import { loginStatus } from "./utils/helperFunctions"
 
 export default function Router(){
 
@@ -8,15 +9,39 @@ export default function Router(){
         <div>
             <BrowserRouter>
                 <Routes>
-                    <Route index element = {<Login />} />
-                    <Route path="login" element = {<Login />} />
-                    <Route path="dashboard" element={ <Dashboard />} />
+                    <Route 
+                        index 
+                        element = {<Login />} 
+                    />
+                    <Route 
+                        path="login" 
+                        element = {<Login />} 
+                    />
+                    <Route 
+                        path="dashboard"
+                        element={ 
+                            <ProtectionRoute >
+                                <Dashboard />
+                            </ProtectionRoute>
+                            
+                         } 
+                         />
                    
 
                 </Routes>
             </BrowserRouter>
         </div>
     )
+}
+/* HOC -> higher order component */
+const ProtectionRoute = ({children}) =>{   
+    
+    if(!loginStatus())
+        return <Navigate to = "/login" replace/>
+    
+    else
+        return children
+
 }
 
 

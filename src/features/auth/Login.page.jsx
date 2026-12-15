@@ -32,6 +32,9 @@ export default function Login() {
                 "password": loginData.password
             }
             const response = await fetchApiCall("auth/login","post",payload)
+
+            console.log("Response=====>",response)
+            
             if(response && response.token){
                 localStorage.setItem('token',response.token)
                 navigate('/dashboard')
