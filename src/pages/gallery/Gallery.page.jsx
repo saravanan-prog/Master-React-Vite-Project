@@ -1,12 +1,8 @@
 import { Container } from "react-bootstrap"
-import { MainContext } from "../../context/gloabl.context"
-import { useContext } from "react"
+
 export default function GalleryPage(){
 
-    const {theme,language} =  useContext(MainContext)
-    const data = useContext(DashboardContext)
-
-
+  
     return(
         <>
             <div >
