@@ -6,8 +6,6 @@ export const useLanguage = () => {
 
     const {lang} = useAppSettings() 
 
-    console.log("lang====>",lang)
-
     if(lang == "tamil")
         return tamil
     else
