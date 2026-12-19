@@ -33,16 +33,6 @@ export default function Router(){
         </div>
     )
 }
-/* HOC -> higher order component */
-const ProtectionRoute = ({children}) =>{   
-    
-    if(!loginStatus())
-        return <Navigate to = "/login" replace/>
-    
-    else
-        return children
-
-}
 
 
 
