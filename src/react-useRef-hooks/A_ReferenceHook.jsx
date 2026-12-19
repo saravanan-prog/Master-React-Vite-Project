@@ -1,29 +1,27 @@
-import { useRef, useState} from "react"
+import { useEffect, useRef} from "react"
 
 export default function A_ReferenceHook(){
 
-    const candidateNameref = useRef()
-    const [result,setResult]  = useState()
-    
+    const inputRef = useRef()
 
-    const handleSubmit = () => {
-        candidateNameref.current.focus()
-        candidateNameref.current.style.backgroundColor = "pink"
-        candidateNameref.current.style.color = "white"
-        setResult(candidateNameref.current.value)
+    useEffect(()=>{
+        console.log("inputRef====>",inputRef)
+    },[])
+
+    const handleClick = () => {
+        inputRef.current.focus()
+        inputRef.current.style.backgroundColor="pink"
+        inputRef.current.style.color="white"
+        inputRef.current.style.fontSize="32px"
     }
-
+    
     return(
         <>
-            <div>
-                <label htmlFor="candidate-name">Canidadat Name</label>
-                <input type="text" ref ={candidateNameref}  id="candidate-name"/>
-                <button onClick = {handleSubmit}>Submit</button>
-            </div>
-            <div>
-                <span>Result:</span>
-                <span>{result}</span>
-            </div>
+           <div className="h4 text-center text-primary">useRef Concepts</div>
+           <div>
+               <input type="text" ref={inputRef} />
+               <button onClick = {handleClick}> Click me </button>
+           </div>
         </>
     )
 

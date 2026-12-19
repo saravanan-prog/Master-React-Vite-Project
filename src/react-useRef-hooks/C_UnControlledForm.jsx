@@ -24,14 +24,24 @@ export default function C_UnControlledForm(){
                 <form onSubmit={handleSubmit}>
                     <div>
                         <label htmlFor="username" className="form-label">Username</label>
-                        <input type="text" ref={emailField} className="form-control" id="username" />
+                        <input 
+                            type="text" 
+                            ref={emailField} 
+                            className="form-control" 
+                            id="username"
+                        />
                     </div>
                      <div>
                         <label htmlFor="password" className="form-label">Password</label>
-                        <input type="password" ref={passwordField} className="form-control" id="password"/>
+                        <input 
+                            type="password" 
+                            ref={passwordField}
+                            className="form-control"
+                             id="password"
+                        />
                     </div>
                     <div>
-                        <button className="btn btn-primary">Login</button>
+                        <button className="btn btn-primary mt-3">Login</button>
                     </div>
                 </form>
             </div>
