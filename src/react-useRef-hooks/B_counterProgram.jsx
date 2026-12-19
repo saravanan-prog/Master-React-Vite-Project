@@ -15,7 +15,7 @@ export default function B_CounterProgram(){
    
        return(
            <>
-              <div className="h4 text-center text-primary">useRef Concepts</div>
+              <div className="h4 text-center text-primary">useRef Calculator</div>
               <div>
                    <span>count:</span>
                    <span ref={countRef} className="m-3"> {count?.current}</span>
