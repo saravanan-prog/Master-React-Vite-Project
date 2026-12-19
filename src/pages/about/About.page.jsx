@@ -1,13 +1,19 @@
-import { Container } from "react-bootstrap"
+import AboutComponent1 from "./About.component1";
+import AboutContext from "../../context-store/About.context";
 
 export default function AboutPage(){
 
     return(
         <>
-            <Container>
+            <div className="container">
                 <h1>About Page</h1>
-            </Container>
-        
+            </div>
+            <div>
+                <AboutContext>
+                    <AboutComponent1 />
+                </AboutContext>
+                
+            </div>
         </>
     )
 }
