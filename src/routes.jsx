@@ -23,9 +23,7 @@ export default function Router(){
                     <Route path="home" element= { <HomePage /> } />
                     <Route path="about" element= { <AboutPage /> } />
                     <Route path="contact" element= { <ContactPage /> } />
-                    <Route path="gallery" element= { <GalleryPage /> } />
-                    <Route path="blog" element= { <BlogPage /> } />
-                    <Route path="gallery" element= { <GalleryPage /> } />
+                   
                     <Route path="*" element= { <PageNotFound /> } />
                 </Routes>
             </BrowserRouter>
