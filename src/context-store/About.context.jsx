@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState} from "react"
+import { createContext,  useState} from "react"
 
 export  const aboutContextData = createContext()
 
@@ -12,6 +12,7 @@ export default function AboutContext({children}){
         }
     )
     
+    const [component1state,setComponent1State] = useState(null)
 
 
     return(
@@ -19,6 +20,8 @@ export default function AboutContext({children}){
             <aboutContextData.Provider value = {
                 { 
                     "company":companyDetails,
+                    "component1state":component1state,
+                    "comp1Setterfn":setComponent1State
                 
                 }
             }>
