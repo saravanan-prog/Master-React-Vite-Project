@@ -2,23 +2,17 @@ import { useState,useMemo } from "react";
 
 
 const squareAreaCalc = (square) => {
-    console.log("Running...");
-    for(let i=1; i<10000000000; i++ ) {}
+
     return square * square;
 };
 
 
 export default function SimpleCalculator() {
 
-    console.log("Componet rendering....")
-
     const [count, setCount] = useState(0)
-    const [mulcount,setmulcount] = useState(60)
     const [square, setSquare] = useState(5)
 
-    const squareAreaResult = useMemo(() => {
-        return squareAreaCalc(square);
-    },[square])
+    const squareAreaResult = squareAreaCalc(square);
 
     return (
         <>
@@ -41,18 +35,8 @@ export default function SimpleCalculator() {
                     Add count
                 </button>
             </div>
-
-            <div className="h3">Mul count App</div>
-            <div>
-                <p>  Mul count : {mulcount} </p>
-                <button onClick={() => setmulcount(mulcount * 60)}>
-                    multiply count
-                </button>
             </div>
 
-        </div>
-        
-        
         </>
     )
 }
