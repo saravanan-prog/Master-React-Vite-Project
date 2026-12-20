@@ -1,4 +1,4 @@
-export const reducerFn = (state,action) => {
+const reducerFn = (state,action) => {
     switch(action.type){
         
         case "add-user":
@@ -31,3 +31,5 @@ export const reducerFn = (state,action) => {
             state = state
     }
 }
+
+export default reducerFn

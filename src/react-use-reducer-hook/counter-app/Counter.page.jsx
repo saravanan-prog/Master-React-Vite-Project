@@ -1,9 +1,10 @@
 
-import { useReducer, useState } from "react";
+import { useReducer,  } from "react";
+import reducerFn from "./counter.page.action";
 
 export default function Counter(){
 
-    const [count,setCount] = useState(0)
+    const [count,dispatch] = useReducer(reducerFn,0)
 
     return(
         <>
@@ -16,14 +17,14 @@ export default function Counter(){
                     </div>
                     <div className="mt-3">
                         <button
-                            onClick={()=>setCount(count + 1)}
+                            onClick={()=>dispatch({type:"Add"})}
                         > Add </button>
                          <button
                             disabled = {count == 0 }
-                            onClick={()=>setCount(count - 1)}
+                            onClick={()=>dispatch({type:"Sub"})}
                         > Sub </button>
                         <button
-                            onClick={()=>setCount(0)}
+                            onClick={()=>dispatch({type:"reset"})}
                         >
                             Reset
                         </button>

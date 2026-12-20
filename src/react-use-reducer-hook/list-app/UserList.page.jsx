@@ -1,6 +1,6 @@
 import { useReducer } from 'react'
 import users from '../../assets/json/user.json'
-import { reducerFn } from './user.list.page.action'
+import  reducerFn  from './user.list.page.action'
 
 export default function UserList(){
 
