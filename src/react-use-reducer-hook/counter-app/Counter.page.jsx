@@ -1,11 +1,10 @@
 
-import { useReducer } from "react";
-import { reducerFunction } from "./counter.page.action";
+import { useState } from "react";
 
 
 export default function Counter(){
 
-    const [count,dispatch] = useReducer(reducerFunction,0)
+    const [count,setCount] = useState(0)
 
     return(
         <>
@@ -16,13 +15,7 @@ export default function Counter(){
                         <span className="h6">Conunt:</span>
                         <span className="ms-3">{count}</span>
                     </div>
-                    <div>
-                        <button onClick = {()=>dispatch({type:"add"})}> Add </button>
-                        <button onClick = {()=>dispatch({type:"sub"})}> Sub </button>
-                        <button onClick = {()=>dispatch({type:"mul"})}> Mul * 2 </button>
-                        <button onClick = {()=>dispatch({type:"div"})}> div </button>
-                         <button onClick = {()=>dispatch({type:"reset"})}> Rest </button>
-                    </div>
+                    
                 </div>
             </div>
         </>
