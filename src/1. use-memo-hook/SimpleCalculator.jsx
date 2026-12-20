@@ -13,9 +13,7 @@ export default function SimpleCalculator() {
     const [count, setCount] = useState(0)
     const [square, setSquare] = useState(5)
 
-    const squareAreaResult = useMemo(()=>{
-        return  squareAreaCalc(square);
-    },[square])
+    const squareAreaResult = squareAreaCalc(square);
 
     return (
         <>
