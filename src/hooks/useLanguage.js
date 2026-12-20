@@ -2,7 +2,7 @@ import { useAppSettings } from "./useAppSettings"
 import tamil from '../assets/lang/tamil.json'
 import english from '../assets/lang/english.json'
 
-export const useLanguage = () => {
+export const useLanguage = (input) => {
 
     const {lang} = useAppSettings() 
 
