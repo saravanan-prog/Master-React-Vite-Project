@@ -4,9 +4,9 @@ export default function CounterApplication() {
 
   const [count, setCount] = useState(0);
 
-  const showMessage = () => {
+  const showMessage = useCallback((arg) => {
     console.log("Button Clicked",arg);
-  }
+  },[])
 
   return (
     <>
