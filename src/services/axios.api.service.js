@@ -1,5 +1,4 @@
 import axios from "axios";
-import { getPathUrl } from "./url.service";
 
 const apiEndpoint = axios.create(
     {
@@ -9,12 +8,15 @@ const apiEndpoint = axios.create(
 )
 
 
-export const getApiCall = async (pathName,signal) => {
-    const resposne = await apiEndpoint.get(
-        getPathUrl(pathName),
-        {signal}
-    )
-    
-    return resposne.data
+export const axiosGetApicall = async (pathname,signal) => {
+
+    const resposne = await apiEndpoint.get(pathname,{signal})
+    return await resposne?.data
+}
+
+export const axiosPostApicall = async (pathname,payload,signal) => {
+
+    const resposne = await apiEndpoint.post(pathname,payload,{signal})
+    return await resposne?.data
 }
 

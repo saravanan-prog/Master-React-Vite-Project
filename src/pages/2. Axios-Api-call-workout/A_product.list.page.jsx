@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { getApiCall } from "../../services/axios.api.service"
+import { axiosGetApicall } from "../../services/axios.api.service"
 
 export default function A_ProductList() {
 
@@ -8,22 +8,22 @@ export default function A_ProductList() {
 
     useEffect(() => {
         getProduct()
+
+        return(()=>{
+            controller.abort()
+        })
+
     }, [])
 
     const getProduct = async () => {
 
         try{
-            const products = await getApiCall("products", controller.signal)
-            if(products !=undefined )
-              setProductsList(products)
+            const products = await axiosGetApicall("products", controller.signal)
+            setProductsList(products)
         }
         catch(error){
             console.error(error)
         }
-
-        return(()=>{
-            controller.abort()
-        })
 
     }
 

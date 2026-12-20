@@ -6,14 +6,16 @@ export default function A_ProductList(){
     const [products,setProducts] = useState([])
 
     useEffect(()=>{
-       const getProduct = async () => {
+      
+       getProduct()
+    },[])
+    
+     const getProduct = async () => {
 
          const response = await fetchApicall("products","get")
          console.log("Response====>",response)
 
        }
-       getProduct()
-    },[])
 
     return (
         <>
