@@ -1,44 +1,32 @@
-import { BASEURL } from "../constants/url.constant"
-import { getPathUrl } from "./url.service"
 
+const BASEURL = import.meta.env.VITE_BASE_ENOINT_URL
 
-export const fetchApicall = async (pathname,method,payload) => {
+export const fetchApicall = async (pathname, method, payload,signal) => {
 
-  var response = {}
-
-  if(method.toLowerCase() == "get")
-     response = await fetch(BASEURL + '/' + getPathUrl(pathname))
-
-  else if(method.toLowerCase() == "delete")
-     response = await fetch(
-      BASEURL + '/' + getPathUrl(pathname),
-      getOption(method)
-
-    )
-
-  else if(method.toLowerCase() == "post" || method.toLowerCase() == "put")
-     response = await fetch(
-      BASEURL + '/' + getPathUrl(pathname), 
-      getOption(method,payload)
-    )
-  
-  
+  const response = await fetch(
+    BASEURL + pathname,
+    getOption(method, payload,signal)
+  )
   const responseData = await response.json()
   return responseData
 }
 
 
-const getOption = (method,payload) => {
-    
-  const option = {
-      method:method,
-      headers:{
-        "Content-Type":"application/json"
-      },
-   }
-   if(payload != undefined)
-     option.body = JSON.stringify(payload)
+const getOption = (method, payload) => {
 
-   return option
+  const option = {
+    method: method,
+    headers: {
+      "Content-Type": "application/json"
+    },
+  }
+
+  if (method === "post" && method === "put")
+    option.body = JSON.stringify(payload)
+
+  option.signal = signal
+
+
+  return option
 }
 
