@@ -1,7 +1,8 @@
 export const reducerFn = (state,action) => {
     switch(action.type){
+        
         case "add-user":
-            console.log("add user processing",state)
+           
             const record = {
                 id:4,
                 name:"kumar",
