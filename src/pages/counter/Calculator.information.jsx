@@ -1,6 +1,7 @@
 import { memo } from "react"
 
-export default memo(function CalculatorInformation(){
+
+export default memo(function CalculatorInformation({createdBy}){
    
     console.log("Child component is Rendering...")
 
@@ -9,8 +10,11 @@ export default memo(function CalculatorInformation(){
             <div className="container">
               <div className="text-primary">
                   A Calculator is an application used to perform mathematical calculations.
-                    It supports operations like addition, subtraction, multiplication, and division.
-                    It helps users calculate numbers quickly and accurately.  
+                  It supports operations like addition, subtraction, multiplication, and division.
+                  It helps users calculate numbers quickly and accurately.  
+              </div>
+              <div>
+                <p>Developed By : {createdBy} </p>
               </div>
             </div>
         
