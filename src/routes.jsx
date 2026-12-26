@@ -2,9 +2,10 @@ import { Container } from "react-bootstrap"
 import { BrowserRouter,Routes,Route } from "react-router-dom"
 
 import { lazy,Suspense } from "react"
-const Header = lazy(()=>import('./layout/HeaderLayout'))
-const CounterPage = lazy(()=>import('./pages/counter/Counter.page'))
-const CounteDetailPage = lazy(()=>import('./pages/counter-details/Counter.details.page'))
+
+const Header            = lazy(()=>import('./layout/HeaderLayout'))
+const CounterPage       = lazy(()=>import('./pages/counter/Counter.page'))
+const CounteDetailPage  = lazy(()=>import('./pages/counter-details/Counter.details.page'))
 
 
 export default function Router(){

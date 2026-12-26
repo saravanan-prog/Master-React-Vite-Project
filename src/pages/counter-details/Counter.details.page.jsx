@@ -1,13 +1,14 @@
-import { useSelector,useDispatch } from "react-redux"
+import { useSelector } from "react-redux"
 
 export default function Counter(){
 
+    const count = useSelector(state => state?.counter?.count)
 
     return(
         <>
             <div className="container mt-3">
-               <div className="h4">Counter Details</div>
-                <div className="mt-3">
+               <div className="h4 text-center text-primary">Counter Details</div>
+                <div className="mt-5">
 
                     <h3>Current Counter Value: {count} </h3>
 
