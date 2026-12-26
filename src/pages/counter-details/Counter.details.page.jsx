@@ -2,9 +2,6 @@ import { useSelector,useDispatch } from "react-redux"
 
 export default function Counter(){
 
-    useSelector((state) => console.log("detils page Store state====>",state))
-
-    const count = useSelector(state => state.counter.count)
 
     return(
         <>
