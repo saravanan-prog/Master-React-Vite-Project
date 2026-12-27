@@ -6,7 +6,7 @@ export default function App(){
 
     return (
         <Container>
-            <div className="h5 text-primary text-center">Credo Systemz</div>
+            <div className="h5 text-primary text-center">Credo Systemz Saravanan</div>
             <div className="mt-3">
                 <Router />
             </div>
