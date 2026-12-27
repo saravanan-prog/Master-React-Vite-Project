@@ -5,7 +5,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const AllocationFormSlice = createSlice({
     name:"batch-alloction",
     initialState:{
-        batchAllocation : []
+        batchAllocation : [],
+       
     },
     reducers:{
         addAllocation:(state,action) => {
@@ -15,5 +16,5 @@ const AllocationFormSlice = createSlice({
     }
 })
 
-export const {addAllocation} = AllocationFormSlice.actions
+export const { addAllocation } = AllocationFormSlice.actions
 export default AllocationFormSlice.reducer

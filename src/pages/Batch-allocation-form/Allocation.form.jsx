@@ -21,7 +21,7 @@ export default function AllocationForm(){
         }
 
         if(formData != undefined){
-            dispatch(addAllocation({batch:formData}))
+            dispatch(addAllocation({"batch":formData}))
         }
     }
 

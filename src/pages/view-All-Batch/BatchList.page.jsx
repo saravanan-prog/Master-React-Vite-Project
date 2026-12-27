@@ -2,15 +2,15 @@ import { useSelector,useDispatch } from "react-redux"
 
 export default function BatchListPage(){
     
-    const batchData =   useSelector((state)=> state.batches.batchAllocation)
+    const batchData =   useSelector((state)=> state?.batches?.batchAllocation)
 
     const saravananBatch = batchData.filter((student) => student.trainer.toLowerCase() === "saravanan")
     const sridharbatch   = batchData.filter((student) => student.trainer.toLowerCase() === "sridhar")
     const gopiBatch      = batchData.filter((student) => student.trainer.toLowerCase() === "gopi")
 
-
-
     console.log("batchData====>",batchData)
+    
+   
 
 
     return(
@@ -19,7 +19,7 @@ export default function BatchListPage(){
                 <div className="h5 text-primary text-center text-transform"> Trainer Batch List </div>
                 <div className="list-page mt-3">
                     <div className="h5"> Saravanan Batch </div>
-                    {saravananBatch.length > 1 ?
+                    {saravananBatch.length >= 1 ?
                         saravananBatch.map((student)=>(
                             <>
                                 <div>
@@ -44,7 +44,7 @@ export default function BatchListPage(){
                 </div>
                 <div className="list-page mt-3">
                     <div className="h5"> Sridhar Batch </div>
-                    {sridharbatch.length > 1 ?
+                    {sridharbatch.length >= 1 ?
                         sridharbatch.map((student)=>(
                             <>
                                 <div>
@@ -69,7 +69,7 @@ export default function BatchListPage(){
                 </div>
                   <div className="list-page mt-3">
                     <div className="h5"> Gopi Batch </div>
-                    {gopiBatch.length > 1 ?
+                    {gopiBatch.length >= 1 ?
                         gopiBatch.map((student)=>(
                             <>
                                 <div>
