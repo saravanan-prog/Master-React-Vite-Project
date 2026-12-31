@@ -1,7 +1,7 @@
 
+import { memo } from "react"
 
-
-export default function CalculatorInformation(){
+export default memo(function CalculatorInformation(){
    
     console.log("Child component is Rendering...")
 
@@ -19,4 +19,4 @@ export default function CalculatorInformation(){
         
         </>
     )
-}
+})

@@ -6,6 +6,10 @@ export default function Counter(){
     const [count,setCount] = useState(0)
     const [createdBy,setCreatedBy] = useState("saravanan")
 
+    const handleClick = useCallback(() =>{
+        console.log("click me")
+    },[])
+
    
     return(
         <>
@@ -29,7 +33,9 @@ export default function Counter(){
 
                 <div className="mt-3">
 
-                    <CalculatorInformation />
+                    <CalculatorInformation 
+                        handleClick = {handleClick}
+                    />
 
                 </div>
             </div>
