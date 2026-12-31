@@ -6,10 +6,7 @@ export default function Counter(){
     const [count,setCount] = useState(0)
     const [createdBy,setCreatedBy] = useState("saravanan")
 
-    const dispalyAppname = useCallback(() => {
-        console.log("this is calculator app")
-    },[])
-
+   
     return(
         <>
             <div className="container">
@@ -32,10 +29,7 @@ export default function Counter(){
 
                 <div className="mt-3">
 
-                    <CalculatorInformation 
-                        createdBy = {createdBy}
-                        dispalyAppname = {dispalyAppname}
-                    />
+                    <CalculatorInformation />
 
                 </div>
             </div>

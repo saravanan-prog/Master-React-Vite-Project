@@ -1,7 +1,7 @@
-import { memo } from "react"
 
 
-export default memo(function CalculatorInformation({createdBy}){
+
+export default function CalculatorInformation(){
    
     console.log("Child component is Rendering...")
 
@@ -13,12 +13,10 @@ export default memo(function CalculatorInformation({createdBy}){
                   It supports operations like addition, subtraction, multiplication, and division.
                   It helps users calculate numbers quickly and accurately.  
               </div>
-              <div>
-                <p>Developed By : {createdBy} </p>
-              </div>
+    
             </div>
         
         
         </>
     )
-})
+}
