@@ -1,8 +1,10 @@
+
 import { useSelector } from "react-redux"
 
 export default function Counter(){
 
-    const count = useSelector(state => state?.counter?.count)
+    const storeData = useSelector(state => state)
+    const count = storeData?.counter?.count
 
     return(
         <>

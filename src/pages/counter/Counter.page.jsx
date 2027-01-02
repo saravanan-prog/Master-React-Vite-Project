@@ -1,11 +1,15 @@
+import { useEffect } from "react"
 import { useSelector,useDispatch } from "react-redux"
 import { add,sub } from "./counter.slice"
 
 export default function Counter(){
 
-   const count =  useSelector( state => state?.counter?.count )
-   const dispatch = useDispatch() 
- 
+    const storeData = useSelector(state => state)
+    const count = storeData?.counter?.count
+    const dispatch = useDispatch()
+
+  
+
     return(
         <>
             <div className="container">
@@ -14,9 +18,8 @@ export default function Counter(){
                     <span className="h5"> Count : {count} </span>
                 </div>
                 <div className="mt-3">
-
-                    <button onClick={()=>dispatch(add()) }>Add</button>
-                    <button onClick={()=>dispatch(sub()) }>Sub</button>
+                    <button onClick={()=>dispatch(add())}> ADD </button>
+                    <button onClick={()=>dispatch(sub())}> SUB </button>
                     
                 </div>
                 
